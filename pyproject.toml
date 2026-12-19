@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "csvm"
+version = "1.0.0"
+description = "CSV Manager - professional CS2 dedicated server manager with a bilingual web panel"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "CHIPS", email = "chips@vexdev.xyz" }]
+keywords = ["cs2", "counter-strike", "dedicated-server", "server-manager", "steamcmd"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Games/Entertainment",
+    "Topic :: System :: Systems Administration",
+]
+dependencies = [
+    "flask>=3.0",
+    "requests>=2.31",
+]
+
+[project.scripts]
+csvm = "csvm.cli.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["csvm*"]
+
+[tool.setuptools.package-data]
+"csvm.i18n" = ["locales/*.json"]
+"csvm.web" = [
+    "templates/*.html",
+    "static/css/*.css",
+    "static/js/*.js",
+    "static/img/*.svg",
+]
