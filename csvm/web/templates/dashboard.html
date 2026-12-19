@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block page_id %}dashboard{% endblock %}
+{% block title %}{{ title }} - {{ 'dashboard.title'|t }}{% endblock %}
+{% block content %}
+<h1 class="page-title">{{ 'dashboard.title'|t }}</h1>
+<p class="page-subtitle">{{ 'dashboard.subtitle'|t }}</p>
+
+<section class="stats">
+  <div class="stat-card">
+    <span class="stat-value" id="stat-servers">{{ servers|length }}</span>
+    <span class="stat-label">{{ 'dashboard.stat_servers'|t }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value" id="stat-running">{{ servers|selectattr("state", "equalto", "running")|list|length }}</span>
+    <span class="stat-label">{{ 'dashboard.stat_running'|t }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">{{ '%.1f'|format(snapshot.disk_free_gb) }} GB</span>
+    <span class="stat-label">{{ 'dashboard.stat_disk'|t }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">{{ snapshot.uptime_seconds|fmt_duration }}</span>
+    <span class="stat-label">{{ 'dashboard.stat_uptime'|t }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">9764</span>
+    <span class="stat-label">{{ 'dashboard.stat_panel_port'|t }}</span>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>{{ 'dashboard.servers_table'|t }}</h2>
+    <a class="btn btn-primary btn-sm" href="{{ url_for('pages.install') }}">{{ 'install.title'|t }}</a>
+  </div>
+  <div class="table-scroll">
+    <table class="table" id="servers-table">
+      <thead>
+        <tr>
+          <th>{{ 'common.name'|t }}</th>
+          <th>{{ 'common.identifier'|t }}</th>
+          <th>{{ 'common.port'|t }}</th>
+          <th>{{ 'common.map'|t }}</th>
+          <th>{{ 'common.state'|t }}</th>
+          <th>{{ 'common.uptime'|t }}</th>
+          <th>{{ 'common.actions'|t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for server in servers %}
+        <tr data-id="{{ server.id }}">
+          <td><a class="table-link" href="{{ url_for('pages.server_detail', server_id=server.id) }}">{{ server.name }}</a></td>
+          <td><code>{{ server.id }}</code></td>
+          <td>{{ server.port }}</td>
+          <td>{{ server.map }}</td>
+          <td><span class="badge state-{{ server.state }}">{{ ('common.' ~ {'running':'running','stopped':'stopped','installing':'installing','updating':'updating','error':'error_state','not_installed':'not_installed'}[server.state])|t }}</span></td>
+          <td data-role="uptime">{{ server.uptime_seconds|fmt_duration if server.uptime_seconds else '-' }}</td>
+          <td class="row-actions">
+            <a class="btn btn-ghost btn-sm" href="{{ url_for('pages.server_detail', server_id=server.id) }}">{{ 'common.open'|t }}</a>
+            <button class="btn btn-sm act" data-action="start" {% if server.state == 'running' %}disabled{% endif %}>{{ 'common.start'|t }}</button>
+            <button class="btn btn-sm act" data-action="stop" {% if server.state != 'running' %}disabled{% endif %}>{{ 'common.stop'|t }}</button>
+            <button class="btn btn-sm btn-danger act" data-action="delete">{{ 'common.delete'|t }}</button>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="table-empty">{{ 'dashboard.empty'|t }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="hint">{{ 'dashboard.refresh_hint'|t }}</p>
+</section>
+
+<section class="card">
+  <div class="card-head"><h2>{{ 'dashboard.installs_title'|t }}</h2></div>
+  <div class="table-scroll">
+    <table class="table" id="jobs-table">
+      <thead>
+        <tr>
+          <th>{{ 'dashboard.job_server'|t }}</th>
+          <th>{{ 'dashboard.job_stage'|t }}</th>
+          <th>{{ 'dashboard.job_progress'|t }}</th>
+        </tr>
+      </thead>
+      <tbody id="jobs-body">
+        {% for job in jobs %}
+        <tr data-job="{{ job.job_id }}">
+          <td>{{ job.server_id }}</td>
+          <td><span class="badge state-{{ job.stage }}">{{ ('dashboard.stage_' ~ job.stage)|t }}</span></td>
+          <td>
+            <div class="progress"><div class="progress-bar" style="width: {{ job.percent }}%"></div></div>
+            <span class="progress-text">{{ '%.0f'|format(job.percent) }}%</span>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="table-empty">{{ 'dashboard.installs_empty'|t }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

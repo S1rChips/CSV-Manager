@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block page_id %}install{% endblock %}
+{% block title %}{{ title }} - {{ 'install.title'|t }}{% endblock %}
+{% block content %}
+<h1 class="page-title">{{ 'install.title'|t }}</h1>
+<p class="page-subtitle">{{ 'install.subtitle'|t }}</p>
+
+<section class="card">
+  <form id="install-form" class="form-grid" autocomplete="off">
+    <div class="field">
+      <label class="field-label" for="f-id">{{ 'install.field_id'|t }} <span class="req">*</span></label>
+      <input class="input" id="f-id" name="id" pattern="[a-z0-9][a-z0-9_-]{0,31}" required>
+      <p class="hint">{{ 'install.field_id_hint'|t }}</p>
+    </div>
+    <div class="field">
+      <label class="field-label" for="f-name">{{ 'install.field_name'|t }} <span class="req">*</span></label>
+      <input class="input" id="f-name" name="name" required>
+    </div>
+    <div class="field">
+      <label class="field-label" for="f-port">{{ 'install.field_port'|t }}</label>
+      <input class="input" id="f-port" name="port" type="number" min="1024" max="65535" value="{{ default_port }}">
+    </div>
+    <div class="field">
+      <label class="field-label" for="f-map">{{ 'install.field_map'|t }}</label>
+      <select class="input" id="f-map" name="map">
+        {% for m in maps %}<option value="{{ m }}" {% if loop.first %}selected{% endif %}>{{ m }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label class="field-label" for="f-hostname">{{ 'install.field_hostname'|t }}</label>
+      <input class="input" id="f-hostname" name="hostname">
+    </div>
+    <div class="field">
+      <label class="field-label" for="f-players">{{ 'install.field_players'|t }}</label>
+      <input class="input" id="f-players" name="startup_players" type="number" min="1" max="64" value="{{ default_players }}">
+    </div>
+    <div class="field">
+      <label class="field-label" for="f-rcon-port">{{ 'install.field_rcon_port'|t }}</label>
+      <input class="input" id="f-rcon-port" name="rcon_port" type="number" min="0" max="65535" value="0">
+    </div>
+    <div class="field">
+      <label class="field-label" for="f-rcon-pass">{{ 'install.field_rcon_password'|t }}</label>
+      <input class="input" id="f-rcon-pass" name="rcon_password" type="text" autocomplete="off">
+    </div>
+    <div class="field field-wide">
+      <label class="field-label" for="f-token">{{ 'install.field_steam_token'|t }}</label>
+      <input class="input" id="f-token" name="steam_account_token" autocomplete="off">
+    </div>
+    <div class="field field-wide">
+      <label class="field-label" for="f-extra">{{ 'install.field_extra_args'|t }}</label>
+      <input class="input" id="f-extra" name="extra_args" placeholder="-insecure +sv_lan 0">
+    </div>
+    <div class="field field-wide checkbox-row">
+      <label class="checkbox">
+        <input type="checkbox" id="f-rcon" name="rcon_enabled" checked>
+        <span>{{ 'install.field_rcon_enabled'|t }}</span>
+      </label>
+      <label class="checkbox">
+        <input type="checkbox" id="f-auto" name="auto_restart">
+        <span>{{ 'install.field_auto_restart'|t }}</span>
+      </label>
+    </div>
+    <div class="field field-wide">
+      <button class="btn btn-primary" type="submit" id="install-submit">{{ 'install.submit'|t }}</button>
+    </div>
+  </form>
+  <div class="alert alert-info">
+    <p>{{ 'install.note_steamcmd'|t }} {% if steamcmd_available %}(OK){% else %}(-){% endif %}</p>
+    <p>{{ 'install.note_duration'|t }}</p>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head"><h2>{{ 'install.jobs_title'|t }}</h2></div>
+  <div class="table-scroll">
+    <table class="table">
+      <thead>
+        <tr><th>{{ 'dashboard.job_server'|t }}</th><th>{{ 'dashboard.job_stage'|t }}</th><th>{{ 'dashboard.job_progress'|t }}</th></tr>
+      </thead>
+      <tbody id="jobs-body">
+        <tr><td colspan="3" class="table-empty">{{ 'install.no_jobs'|t }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

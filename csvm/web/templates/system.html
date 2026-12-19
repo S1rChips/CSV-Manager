@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block page_id %}system{% endblock %}
+{% block title %}{{ title }} - {{ 'system.title'|t }}{% endblock %}
+{% block content %}
+<h1 class="page-title">{{ 'system.title'|t }}</h1>
+<p class="page-subtitle">{{ 'system.subtitle'|t }}</p>
+
+<section class="card">
+  <div class="card-head"><h2>{{ 'system.info_title'|t }}</h2></div>
+  <div class="info-grid">
+    <div class="info-item"><span class="info-label">{{ 'system.os'|t }}</span><span class="info-value">{{ snapshot.os }}</span></div>
+    <div class="info-item"><span class="info-label">{{ 'system.kernel'|t }}</span><span class="info-value">{{ snapshot.kernel }}</span></div>
+    <div class="info-item"><span class="info-label">{{ 'system.python'|t }}</span><span class="info-value">{{ snapshot.python }}</span></div>
+    <div class="info-item"><span class="info-label">{{ 'system.cpu'|t }}</span><span class="info-value">{{ snapshot.cpu_cores }}</span></div>
+    <div class="info-item"><span class="info-label">{{ 'system.memory'|t }}</span><span class="info-value">{{ snapshot.memory_used_mb }} / {{ snapshot.memory_total_mb }} MB ({{ snapshot.memory_percent }}%)</span></div>
+    <div class="info-item"><span class="info-label">{{ 'system.disk'|t }}</span><span class="info-value">{{ snapshot.disk_free_gb }} / {{ snapshot.disk_total_gb }} GB</span></div>
+    <div class="info-item"><span class="info-label">{{ 'system.uptime'|t }}</span><span class="info-value">{{ snapshot.uptime_seconds|fmt_duration }}</span></div>
+    <div class="info-item"><span class="info-label">{{ 'system.load'|t }}</span><span class="info-value">{{ snapshot.load_1 }}</span></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head"><h2>{{ 'system.services_title'|t }}</h2></div>
+  {% if not systemd_available %}
+  <div class="alert alert-warning">{{ 'system.systemd_missing'|t }}</div>
+  {% elif not systemd_root %}
+  <div class="alert alert-warning">{{ 'system.requires_root'|t }}</div>
+  {% endif %}
+  <h3 class="sub-heading">{{ 'system.panel_service'|t }}</h3>
+  <div class="server-controls">
+    <button class="btn service-btn" data-target="panel" data-action="install">{{ 'system.install'|t }}</button>
+    <button class="btn service-btn" data-target="panel" data-action="start">{{ 'system.start'|t }}</button>
+    <button class="btn service-btn" data-target="panel" data-action="stop">{{ 'system.stop'|t }}</button>
+    <button class="btn service-btn" data-target="panel" data-action="restart">{{ 'system.restart'|t }}</button>
+    <button class="btn btn-danger service-btn" data-target="panel" data-action="remove">{{ 'system.remove'|t }}</button>
+    <span class="badge {% if panel_active %}state-running{% else %}state-stopped{% endif %}" id="panel-active">{% if panel_active %}{{ 'common.running'|t }}{% else %}{{ 'common.stopped'|t }}{% endif %}</span>
+  </div>
+  {% if panel_status %}<pre class="console console-small">{{ panel_status }}</pre>{% endif %}
+
+  <h3 class="sub-heading">{{ 'system.server_service'|t }}</h3>
+  <div class="files-toolbar">
+    <select class="input input-inline" id="service-server">
+      <option value="">-</option>
+      {% for server in servers %}
+      <option value="{{ server.id }}">{{ server.name }} ({{ server.id }})</option>
+      {% endfor %}
+    </select>
+    <div class="server-controls">
+      <button class="btn service-btn" data-target="server" data-action="install">{{ 'system.install'|t }}</button>
+      <button class="btn service-btn" data-target="server" data-action="start">{{ 'system.start'|t }}</button>
+      <button class="btn service-btn" data-target="server" data-action="stop">{{ 'system.stop'|t }}</button>
+      <button class="btn btn-danger service-btn" data-target="server" data-action="remove">{{ 'system.remove'|t }}</button>
+    </div>
+  </div>
+</section>
+{% endblock %}

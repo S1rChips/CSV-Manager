@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block page_id %}settings{% endblock %}
+{% block title %}{{ title }} - {{ 'settings.title'|t }}{% endblock %}
+{% block content %}
+<h1 class="page-title">{{ 'settings.title'|t }}</h1>
+<p class="page-subtitle">{{ 'settings.subtitle'|t }}</p>
+
+<section class="card">
+  <div class="card-head"><h2>{{ 'settings.language_label'|t }} / {{ 'settings.title_label'|t }}</h2></div>
+  <form id="settings-form" class="form-grid" autocomplete="off">
+    <div class="field">
+      <label class="field-label">{{ 'settings.language_label'|t }}</label>
+      <select class="input" name="language">
+        {% for l in languages %}
+        <option value="{{ l.code }}" {% if l.code == lang %}selected{% endif %}>{{ l.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label class="field-label">{{ 'settings.title_label'|t }}</label>
+      <input class="input" name="title" value="{{ panel.title }}">
+    </div>
+    <div class="field field-wide">
+      <button class="btn btn-primary" type="submit">{{ 'common.save'|t }}</button>
+    </div>
+  </form>
+  <p class="hint">{{ 'settings.language_note'|t }}</p>
+  <p class="hint">{{ 'settings.port_info'|t(port=panel.port) }}</p>
+</section>
+
+<section class="card">
+  <div class="card-head"><h2>{{ 'settings.credentials_title'|t }}</h2></div>
+  <form id="credentials-form" class="form-grid" autocomplete="new-password">
+    <div class="field">
+      <label class="field-label">{{ 'settings.new_username'|t }}</label>
+      <input class="input" name="username" value="{{ panel.username }}">
+    </div>
+    <div class="field">
+      <label class="field-label">{{ 'settings.new_password'|t }}</label>
+      <input class="input" name="password" type="password" autocomplete="new-password">
+    </div>
+    <div class="field">
+      <label class="field-label">{{ 'settings.confirm_password'|t }}</label>
+      <input class="input" name="confirm" type="password" autocomplete="new-password">
+    </div>
+    <div class="field field-wide">
+      <button class="btn btn-primary" type="submit">{{ 'settings.save_credentials'|t }}</button>
+    </div>
+  </form>
+  <p class="hint">{{ 'settings.password_mismatch'|t }}</p>
+</section>
+{% endblock %}

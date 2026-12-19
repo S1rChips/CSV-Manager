@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block page_id %}files{% endblock %}
+{% block title %}{{ title }} - {{ 'files.title'|t }}{% endblock %}
+{% block content %}
+<h1 class="page-title">{{ 'files.title'|t }}</h1>
+<p class="page-subtitle">{{ 'files.subtitle'|t }}</p>
+
+<section class="card">
+  <div class="files-toolbar">
+    <div class="field">
+      <label class="field-label">{{ 'files.select_server'|t }}</label>
+      <select class="input" id="files-server">
+        <option value="">-</option>
+        {% for server in servers %}
+        <option value="{{ server.id }}">{{ server.name }} ({{ server.id }})</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="files-actions">
+      <button class="btn" id="btn-up" disabled>{{ 'common.parent_dir'|t }}</button>
+      <button class="btn" id="btn-mkdir" disabled>{{ 'common.new_folder'|t }}</button>
+      <label class="btn btn-file" id="btn-upload-label">
+        {{ 'files.upload_here'|t }}
+        <input type="file" id="btn-upload" hidden>
+      </label>
+      <button class="btn" id="btn-archive" disabled>{{ 'common.download_archive'|t }}</button>
+    </div>
+  </div>
+  <nav class="breadcrumbs" id="breadcrumbs"></nav>
+  <div class="table-scroll">
+    <table class="table" id="files-table">
+      <thead>
+        <tr>
+          <th>{{ 'common.name'|t }}</th>
+          <th>{{ 'common.size'|t }}</th>
+          <th>{{ 'common.modified'|t }}</th>
+          <th>{{ 'common.permissions'|t }}</th>
+          <th>{{ 'common.actions'|t }}</th>
+        </tr>
+      </thead>
+      <tbody id="files-body">
+        <tr><td colspan="5" class="table-empty">{{ 'files.select_first'|t }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card" id="editor-card" hidden>
+  <div class="card-head">
+    <h2>{{ 'files.editor_title'|t }}: <code id="editor-path"></code></h2>
+    <div class="card-actions">
+      <button class="btn btn-primary btn-sm" id="btn-editor-save">{{ 'common.save'|t }}</button>
+      <button class="btn btn-ghost btn-sm" id="btn-editor-close">{{ 'common.close'|t }}</button>
+    </div>
+  </div>
+  <textarea class="editor" id="editor-content" spellcheck="false"></textarea>
+</section>
+{% endblock %}

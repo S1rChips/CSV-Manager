@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block page_id %}server{% endblock %}
+{% block title %}{{ title }} - {{ server.name }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title">{{ server.name }}</h1>
+    <p class="page-subtitle"><code>{{ server.id }}</code> - {{ server.install_dir }}</p>
+  </div>
+  <a class="btn btn-ghost" href="{{ url_for('pages.dashboard') }}">{{ 'server.back'|t }}</a>
+</div>
+
+<div class="server-statebar">
+  <span class="badge badge-lg state-{{ server.state }}" id="server-state-badge">{{ ('common.' ~ {'running':'running','stopped':'stopped','installing':'installing','updating':'updating','error':'error_state','not_installed':'not_installed'}[server.state])|t }}</span>
+  <span class="server-pid" id="server-pid">{{ 'common.pid'|t }}: {{ server.pid or '-' }}</span>
+  <div class="server-controls">
+    <button class="btn btn-primary" id="btn-start">{{ 'common.start'|t }}</button>
+    <button class="btn" id="btn-stop">{{ 'common.stop'|t }}</button>
+    <button class="btn" id="btn-restart">{{ 'common.restart'|t }}</button>
+    <button class="btn" id="btn-update">{{ 'common.update'|t }}</button>
+    <button class="btn" id="btn-archive">{{ 'common.download_archive'|t }}</button>
+    <button class="btn btn-danger" id="btn-delete">{{ 'common.delete'|t }}</button>
+  </div>
+</div>
+
+{% if not server.installed %}
+<section class="alert alert-warning">
+  <p>{{ 'server.not_installed_hint'|t }}</p>
+  <div class="alert-actions">
+    <label class="checkbox">
+      <input type="checkbox" id="install-validate">
+      <span>{{ 'server.install_validate'|t }}</span>
+    </label>
+    <button class="btn btn-primary" id="btn-install">{{ 'server.install_now'|t }}</button>
+  </div>
+</section>
+{% endif %}
+
+<section class="card">
+  <div class="card-head"><h2>{{ 'server.overview_title'|t }}</h2></div>
+  <div class="info-grid">
+    <div class="info-item"><span class="info-label">{{ 'common.port'|t }}</span><span class="info-value">{{ server.port }}</span></div>
+    <div class="info-item"><span class="info-label">{{ 'common.map'|t }}</span><span class="info-value">{{ server.map }}</span></div>
+    <div class="info-item"><span class="info-label">{{ 'common.hostname'|t }}</span><span class="info-value">{{ server.hostname }}</span></div>
+    <div class="info-item"><span class="info-label">{{ 'common.startup_players'|t }}</span><span class="info-value">{{ server.startup_players }}</span></div>
+    <div class="info-item"><span class="info-label">{{ 'common.rcon'|t }}</span><span class="info-value">{{ 'common.yes'|t if server.rcon_enabled else 'common.no'|t }}</span></div>
+    <div class="info-item"><span class="info-label">{{ 'common.rcon'|t }} {{ 'common.port'|t }}</span><span class="info-value">{{ server.rcon_port }}</span></div>
+    <div class="info-item"><span class="info-label">{{ 'common.auto_restart'|t }}</span><span class="info-value">{{ 'common.yes'|t if server.auto_restart else 'common.no'|t }}</span></div>
+    <div class="info-item"><span class="info-label">{{ 'common.extra_args'|t }}</span><span class="info-value"><code>{{ server.extra_args or '-' }}</code></span></div>
+  </div>
+  <div class="launch-box">
+    <h3>{{ 'server.launch_title'|t }}</h3>
+    <pre><code>{{ launch_command }}</code></pre>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>{{ 'server.console_title'|t }}</h2>
+    <div class="card-actions">
+      <button class="btn btn-ghost btn-sm" id="btn-console-clear">{{ 'common.clear'|t }}</button>
+    </div>
+  </div>
+  <p class="hint">{{ 'server.console_hint'|t }}</p>
+  <pre class="console" id="console-box"><span class="console-empty">{{ 'server.console_empty'|t }}</span></pre>
+  <div class="rcon-row">
+    <input class="input" id="rcon-input" placeholder="{{ 'server.rcon_placeholder'|t }}">
+    <button class="btn btn-primary" id="btn-rcon">{{ 'server.rcon_title'|t }}</button>
+  </div>
+</section>
+
+<div class="two-col">
+  <section class="card">
+    <div class="card-head"><h2>{{ 'server.settings_title'|t }}</h2></div>
+    <form id="settings-form" class="form-grid" autocomplete="off">
+      <div class="field">
+        <label class="field-label">{{ 'common.name'|t }}</label>
+        <input class="input" name="name" value="{{ server.name }}">
+      </div>
+      <div class="field">
+        <label class="field-label">{{ 'common.port'|t }}</label>
+        <input class="input" name="port" type="number" min="1024" max="65535" value="{{ server.port }}">
+      </div>
+      <div class="field">
+        <label class="field-label">{{ 'common.map'|t }}</label>
+        <select class="input" name="map">
+          {% for m in maps %}<option value="{{ m }}" {% if m == server.map %}selected{% endif %}>{{ m }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label">{{ 'common.startup_players'|t }}</label>
+        <input class="input" name="startup_players" type="number" min="1" max="64" value="{{ server.startup_players }}">
+      </div>
+      <div class="field field-wide">
+        <label class="field-label">{{ 'common.hostname'|t }}</label>
+        <input class="input" name="hostname" value="{{ server.hostname }}">
+      </div>
+      <div class="field">
+        <label class="field-label">{{ 'common.rcon'|t }} {{ 'common.port'|t }}</label>
+        <input class="input" name="rcon_port" type="number" min="1024" max="65535" value="{{ server.rcon_port }}">
+      </div>
+      <div class="field">
+        <label class="field-label">{{ 'common.rcon_password'|t }}</label>
+        <input class="input" name="rcon_password" type="text" value="" placeholder="***">
+      </div>
+      <div class="field field-wide">
+        <label class="field-label">{{ 'common.extra_args'|t }}</label>
+        <input class="input" name="extra_args" value="{{ server.extra_args }}">
+      </div>
+      <div class="field field-wide checkbox-row">
+        <label class="checkbox">
+          <input type="checkbox" name="rcon_enabled" {% if server.rcon_enabled %}checked{% endif %}>
+          <span>{{ 'common.rcon'|t }}</span>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" name="auto_restart" {% if server.auto_restart %}checked{% endif %}>
+          <span>{{ 'common.auto_restart'|t }}</span>
+        </label>
+      </div>
+      <div class="field field-wide">
+        <button class="btn btn-primary" type="submit">{{ 'common.save'|t }}</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>{{ 'server.config_title'|t }}</h2></div>
+    <p class="hint">{{ 'server.config_edit_hint'|t }}</p>
+    <div class="field">
+      <label class="field-label">{{ 'server.config_select'|t }}</label>
+      <select class="input" id="cfg-file">
+        {% for f in config_files %}<option value="{{ f }}">{{ f }}</option>{% endfor %}
+        <option value="game/csgo/cfg/server.cfg" {% if not config_files %}selected{% endif %}>game/csgo/cfg/server.cfg</option>
+      </select>
+    </div>
+    <textarea class="editor" id="cfg-content" spellcheck="false"></textarea>
+    <button class="btn btn-primary" id="btn-cfg-save" style="margin-top: 10px;">{{ 'common.save'|t }}</button>
+  </section>
+</div>
+{% endblock %}

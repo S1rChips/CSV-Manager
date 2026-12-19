@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block page_id %}plugins{% endblock %}
+{% block title %}{{ title }} - {{ 'plugins.title'|t }}{% endblock %}
+{% block content %}
+<h1 class="page-title">{{ 'plugins.title'|t }}</h1>
+<p class="page-subtitle">{{ 'plugins.subtitle'|t }}</p>
+
+<section class="card">
+  <div class="card-head">
+    <h2>{{ 'plugins.installed_title'|t }}</h2>
+    <button class="btn btn-ghost btn-sm" id="btn-plugins-reload">{{ 'plugins.reload'|t }}</button>
+  </div>
+  <div class="table-scroll">
+    <table class="table" id="installed-table">
+      <thead>
+        <tr>
+          <th>{{ 'common.name'|t }}</th>
+          <th>{{ 'common.version'|t }}</th>
+          <th>{{ 'common.author'|t }}</th>
+          <th>{{ 'common.description'|t }}</th>
+          <th>{{ 'common.state'|t }}</th>
+          <th>{{ 'common.actions'|t }}</th>
+        </tr>
+      </thead>
+      <tbody id="installed-body">
+        <tr><td colspan="6" class="table-empty">{{ 'plugins.installed_empty'|t }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>{{ 'plugins.store_title'|t }}</h2>
+    <input class="input input-inline" id="store-search" placeholder="{{ 'plugins.store_search'|t }}">
+  </div>
+  <div class="table-scroll">
+    <table class="table" id="store-table">
+      <thead>
+        <tr>
+          <th>{{ 'common.name'|t }}</th>
+          <th>{{ 'common.version'|t }}</th>
+          <th>{{ 'common.description'|t }}</th>
+          <th>{{ 'common.actions'|t }}</th>
+        </tr>
+      </thead>
+      <tbody id="store-body">
+        <tr><td colspan="4" class="table-empty">{{ 'plugins.store_empty'|t }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head"><h2>{{ 'plugins.url_title'|t }}</h2></div>
+  <p class="hint">{{ 'plugins.url_hint'|t }}</p>
+  <div class="rcon-row">
+    <input class="input" id="plugin-url" placeholder="https://example.com/my-plugin.py">
+    <button class="btn btn-primary" id="btn-plugin-url">{{ 'plugins.install'|t }}</button>
+  </div>
+</section>
+{% endblock %}
