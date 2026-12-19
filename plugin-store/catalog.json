@@ -1,0 +1,24 @@
+{
+  "catalog_version": 1,
+  "updated_at": "2026-12-19",
+  "plugins": [
+    {
+      "name": "hello_logger",
+      "version": "1.0.0",
+      "author": "CHIPS",
+      "description_en": "Example plugin: records server start and stop events into a JSON log file inside its own data directory.",
+      "description_fa": "افزونه نمونه: رویدادهای اجرا و توقف سرور را در یک فایل JSON در پوشه داده خود ثبت می‌کند.",
+      "download_url": "https://raw.githubusercontent.com/S1rChips/CSV-manager/main/plugin-store/plugins/hello_logger.py",
+      "homepage": "https://github.com/S1rChips/CSV-manager"
+    },
+    {
+      "name": "uptime_guard",
+      "version": "1.0.0",
+      "author": "CHIPS",
+      "description_en": "Example plugin: writes a periodic heartbeat report of running servers that you can archive or forward to monitoring.",
+      "description_fa": "افزونه نمونه: گزارش دوره‌ای از سرورهای در حال اجرا می‌نویسد که می‌توانید برای پایش ذخیره یا ارسال کنید.",
+      "download_url": "https://raw.githubusercontent.com/S1rChips/CSV-manager/main/plugin-store/plugins/uptime_guard.py",
+      "homepage": "https://github.com/S1rChips/CSV-manager"
+    }
+  ]
+}
