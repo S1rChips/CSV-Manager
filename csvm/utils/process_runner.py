@@ -10,8 +10,6 @@ from __future__ import annotations
 
 import logging
 import subprocess
-import threading
-import time
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional
 
@@ -80,6 +78,8 @@ class CommandRunner:
         When ``stream_callback`` is provided, decoded output lines are forwarded
         while the process runs so progress can be surfaced live.
         """
+        import time
+
         effective_timeout = self._policy.clamp(timeout)
         self._log.debug("Executing: %s (cwd=%s)", " ".join(command), cwd)
         started = time.monotonic()
@@ -117,6 +117,8 @@ class CommandRunner:
                     stream.close()
                 except Exception:  # pragma: no cover - defensive close
                     pass
+
+        import threading
 
         threads = [
             threading.Thread(target=drain, args=(process.stdout, stdout_chunks), daemon=True),
